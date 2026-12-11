@@ -1,0 +1,19 @@
+{
+  "name": "ShadowBook — 영어 오디오북 플레이어",
+  "short_name": "ShadowBook",
+  "description": "쿠퍼티노 디자인 영어 오디오북 & 쉐도잉 PWA 플레이어",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

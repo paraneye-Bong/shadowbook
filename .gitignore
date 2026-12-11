@@ -1,0 +1,37 @@
+# 로컬 전용 규칙 & 개인 환경
+GEMINI.md
+.env
+.env.*
+
+# 개인 오디오북 & 스크립트 원본 (저작권·용량 보호)
+*.mp3
+*.m4a
+*.m4b
+*.wav
+*.ogg
+*.flac
+*.srt
+*.vtt
+*.txt
+!tools/requirements.txt
+audio/
+samples/
+books/
+output/
+
+# 기존 참고 원본 파일 (공개 배포 제외)
+English shadowing..html
+
+# Python 가상환경 및 캐시
+.venv/
+venv/
+tools/.venv/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
