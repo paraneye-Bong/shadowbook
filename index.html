@@ -247,9 +247,19 @@
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       cursor: pointer;
+      -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
       transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .tree-folder-header *,
+    .chapter-item *,
+    .action-sheet-backdrop,
+    .action-sheet-backdrop * {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .tree-folder-header.pressing,
@@ -342,6 +352,7 @@
       border-bottom: 1px solid var(--separator);
       transition: background-color 0.15s ease, transform 0.12s ease;
       cursor: pointer;
+      -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
@@ -2069,10 +2080,31 @@
       let currentAudioUrl = null;
       let activeIndex = -1;
 
-      // 서재 편집(다중 삭제) & 트리 접힘 상태
+      // 서재 편집(다중 삭제) & 트리 접힘 상태 (localStorage 영구 보존)
+      const COLLAPSED_STORAGE_KEY = "shadowbook_collapsed_folders";
       let isEditMode = false;
       const selectedChapterIds = new Set();
       const collapsedFolders = new Set();
+
+      function loadCollapsedFolders() {
+        try {
+          const raw = localStorage.getItem(COLLAPSED_STORAGE_KEY);
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            collapsedFolders.clear();
+            arr.forEach((k) => {
+              if (typeof k === "string" && k) collapsedFolders.add(k);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function saveCollapsedFolders() {
+        try {
+          localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(Array.from(collapsedFolders)));
+        } catch (_) {}
+      }
 
       // 반복(단일 또는 연속 구간 A~B) 상태
       let isRepeatMode = false;
@@ -2554,6 +2586,9 @@
       }
 
       function openActionSheet(title, subtitle, items) {
+        if (window.getSelection) {
+          try { window.getSelection().removeAllRanges(); } catch (_) {}
+        }
         actionSheetTitle.textContent = title;
         actionSheetSub.textContent = subtitle || "";
         actionSheetSub.style.display = subtitle ? "block" : "none";
@@ -2576,6 +2611,9 @@
       actionSheetCancel.addEventListener("click", closeActionSheet);
       actionSheetBackdrop.addEventListener("click", (e) => {
         if (e.target === actionSheetBackdrop) closeActionSheet();
+      });
+      actionSheetBackdrop.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
       });
 
       function closeCupertinoModal(result = null) {
@@ -2691,6 +2729,9 @@
             setTimeout(() => {
               delete el.dataset.longPressed;
             }, 400);
+            if (window.getSelection) {
+              try { window.getSelection().removeAllRanges(); } catch (_) {}
+            }
             if (navigator.vibrate) navigator.vibrate(15);
             onTrigger();
           }, 450);
@@ -2756,6 +2797,7 @@
         }
         collapsedFolders.clear();
         nextCollapsed.forEach((k) => collapsedFolders.add(k));
+        saveCollapsedFolders();
 
         await refreshLibrary();
         if (currentChapter && targetIds.has(currentChapter.id)) {
@@ -2969,6 +3011,7 @@
           }
           if (collapsedFolders.has(node.pathKey)) collapsedFolders.delete(node.pathKey);
           else collapsedFolders.add(node.pathKey);
+          saveCollapsedFolders();
           folderEl.classList.toggle("open");
         });
 
@@ -3070,6 +3113,7 @@
       }
 
       function renderLibrary() {
+        const prevScrollTop = libraryList.scrollTop;
         editLibraryBtn.textContent = isEditMode ? "완료" : "편집";
         editLibraryBtn.classList.toggle("btn-tinted", isEditMode);
         editLibraryBtn.classList.toggle("btn-gray", !isEditMode);
@@ -3097,6 +3141,7 @@
           for (const folder of topFolders) {
             libraryList.appendChild(renderTreeNode(folder));
           }
+          libraryList.scrollTop = prevScrollTop;
         }
 
         // 하단 바 (일반 모드 vs 다중 삭제 편집 모드)
@@ -4077,6 +4122,7 @@
         const savedMuted = localStorage.getItem("shadowbook_muted") === "1";
         applyVolume(Number.isFinite(savedVol) ? savedVol : 1, savedMuted, false);
 
+        loadCollapsedFolders();
         await refreshLibrary();
 
         const lastId = localStorage.getItem("shadowbook_last_chapter");
