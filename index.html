@@ -248,7 +248,14 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.15s ease;
+      -webkit-touch-callout: none;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .tree-folder-header.pressing,
+    .chapter-item.pressing {
+      background: rgba(0, 122, 255, 0.12) !important;
+      transform: scale(0.985);
     }
 
     .tree-folder-header:hover {
@@ -333,8 +340,10 @@
       align-items: center;
       gap: 10px;
       border-bottom: 1px solid var(--separator);
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.12s ease;
       cursor: pointer;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .chapter-item:last-child {
@@ -418,11 +427,11 @@
       transition: width 0.25s ease;
     }
 
-    .chapter-delete-btn {
+    .item-more-btn {
       width: 28px;
       height: 28px;
       border-radius: var(--radius-pill);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--label-tertiary);
@@ -430,9 +439,253 @@
       transition: background-color 0.15s, color 0.15s;
     }
 
-    .chapter-delete-btn:hover {
-      background: var(--red-soft);
+    .item-more-btn:hover {
+      background: rgba(118, 118, 128, 0.16);
+      color: var(--label-primary);
+    }
+
+    .tree-folder-header .item-more-btn {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* ================= 쿠퍼티노 바텀 액션 시트 & 입력 모달 ================= */
+    .action-sheet-backdrop,
+    .cmodal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 160;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px calc(14px + var(--safe-bottom));
+    }
+
+    .action-sheet-backdrop.show,
+    .cmodal-backdrop.show {
+      display: flex;
+      animation: fadeInBackdrop 0.18s ease;
+    }
+
+    .cmodal-backdrop {
+      align-items: center;
+      z-index: 170;
+      padding: 16px;
+    }
+
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .action-sheet {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: slideUpSheet 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .action-sheet-group {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .action-sheet-head {
+      padding: 13px 16px 11px;
+      text-align: center;
+      border-bottom: 1px solid var(--separator);
+    }
+
+    .action-sheet-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--label-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .action-sheet-sub {
+      margin-top: 2px;
+      font-size: 0.74rem;
+      color: var(--label-tertiary);
+    }
+
+    .action-sheet-btn {
+      width: 100%;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--blue);
+      border-bottom: 1px solid var(--separator);
+      transition: background-color 0.12s ease;
+    }
+
+    .action-sheet-btn:last-child {
+      border-bottom: none;
+    }
+
+    .action-sheet-btn:hover,
+    .action-sheet-btn:active {
+      background: rgba(118, 118, 128, 0.1);
+    }
+
+    .action-sheet-btn.danger {
       color: var(--red);
+    }
+
+    .action-sheet-cancel {
+      width: 100%;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--blue);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      transition: background-color 0.12s ease;
+    }
+
+    .action-sheet-cancel:hover,
+    .action-sheet-cancel:active {
+      background: #F2F2F7;
+    }
+
+    .cmodal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      animation: slideUpSheet 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cmodal-body {
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cmodal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--label-primary);
+      text-align: center;
+    }
+
+    .cmodal-desc {
+      font-size: 0.8rem;
+      color: var(--label-secondary);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .cmodal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--separator-strong);
+      background: var(--bg-grouped);
+      color: var(--label-primary);
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cmodal-input:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .folder-picker-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--separator);
+      border-radius: 12px;
+      background: var(--bg-grouped);
+    }
+
+    .folder-picker-item {
+      width: 100%;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--label-primary);
+      border-bottom: 1px solid var(--separator);
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .folder-picker-item:last-child {
+      border-bottom: none;
+    }
+
+    .folder-picker-item:hover {
+      background: rgba(0, 122, 255, 0.08);
+    }
+
+    .folder-picker-item.selected {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .folder-picker-name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmodal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--separator);
+    }
+
+    .cmodal-btn {
+      padding: 13px 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--blue);
+      transition: background-color 0.12s ease;
+    }
+
+    .cmodal-btn + .cmodal-btn {
+      border-left: 1px solid var(--separator);
+      font-weight: 700;
+    }
+
+    .cmodal-btn:hover,
+    .cmodal-btn:active {
+      background: rgba(118, 118, 128, 0.1);
     }
 
     /* ================= 서재 하단 쿠퍼티노 미니 플레이어 바 ================= */
@@ -1766,6 +2019,36 @@
     </section>
   </div>
 
+  <!-- 쿠퍼티노 서재 바텀 액션 시트 -->
+  <div class="action-sheet-backdrop" id="actionSheetBackdrop" role="dialog" aria-modal="true">
+    <div class="action-sheet" id="actionSheet">
+      <div class="action-sheet-group">
+        <div class="action-sheet-head">
+          <div class="action-sheet-title" id="actionSheetTitle"></div>
+          <div class="action-sheet-sub" id="actionSheetSub"></div>
+        </div>
+        <div id="actionSheetList"></div>
+      </div>
+      <button class="action-sheet-cancel" id="actionSheetCancel" type="button">취소</button>
+    </div>
+  </div>
+
+  <!-- 쿠퍼티노 이름 변경 / 폴더 이동 모달 -->
+  <div class="cmodal-backdrop" id="cmodalBackdrop" role="dialog" aria-modal="true">
+    <div class="cmodal-card">
+      <div class="cmodal-body">
+        <div class="cmodal-title" id="cmodalTitle"></div>
+        <div class="cmodal-desc" id="cmodalDesc"></div>
+        <div class="folder-picker-list" id="cmodalFolderList" style="display:none;"></div>
+        <input type="text" class="cmodal-input" id="cmodalInput" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="cmodal-actions">
+        <button class="cmodal-btn" id="cmodalCancelBtn" type="button">취소</button>
+        <button class="cmodal-btn" id="cmodalConfirmBtn" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
   <audio id="audioPlayer" preload="metadata"></audio>
 
@@ -1820,6 +2103,20 @@
       const fileImportInput = document.getElementById("fileImportInput");
       const folderImportInput = document.getElementById("folderImportInput");
       const backLibraryBtn = document.getElementById("backLibraryBtn");
+
+      const actionSheetBackdrop = document.getElementById("actionSheetBackdrop");
+      const actionSheetTitle = document.getElementById("actionSheetTitle");
+      const actionSheetSub = document.getElementById("actionSheetSub");
+      const actionSheetList = document.getElementById("actionSheetList");
+      const actionSheetCancel = document.getElementById("actionSheetCancel");
+
+      const cmodalBackdrop = document.getElementById("cmodalBackdrop");
+      const cmodalTitle = document.getElementById("cmodalTitle");
+      const cmodalDesc = document.getElementById("cmodalDesc");
+      const cmodalFolderList = document.getElementById("cmodalFolderList");
+      const cmodalInput = document.getElementById("cmodalInput");
+      const cmodalCancelBtn = document.getElementById("cmodalCancelBtn");
+      const cmodalConfirmBtn = document.getElementById("cmodalConfirmBtn");
 
       const miniPlayer = document.getElementById("miniPlayer");
       const miniTitle = document.getElementById("miniTitle");
@@ -2247,6 +2544,341 @@
         if (firstId && !currentChapter) openChapter(firstId, false);
       }
 
+      /* ================= 서재 액션 시트 / 이름 변경 / 폴더 이동 / 롱프레스 ================= */
+      const MORE_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`;
+      let cmodalResolve = null;
+
+      function closeActionSheet() {
+        actionSheetBackdrop.classList.remove("show");
+        actionSheetList.innerHTML = "";
+      }
+
+      function openActionSheet(title, subtitle, items) {
+        actionSheetTitle.textContent = title;
+        actionSheetSub.textContent = subtitle || "";
+        actionSheetSub.style.display = subtitle ? "block" : "none";
+        actionSheetList.innerHTML = "";
+
+        for (const item of items) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "action-sheet-btn" + (item.danger ? " danger" : "");
+          btn.textContent = item.label;
+          btn.addEventListener("click", () => {
+            closeActionSheet();
+            if (typeof item.onClick === "function") item.onClick();
+          });
+          actionSheetList.appendChild(btn);
+        }
+        actionSheetBackdrop.classList.add("show");
+      }
+
+      actionSheetCancel.addEventListener("click", closeActionSheet);
+      actionSheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === actionSheetBackdrop) closeActionSheet();
+      });
+
+      function closeCupertinoModal(result = null) {
+        cmodalBackdrop.classList.remove("show");
+        cmodalFolderList.style.display = "none";
+        cmodalFolderList.innerHTML = "";
+        if (cmodalResolve) {
+          const fn = cmodalResolve;
+          cmodalResolve = null;
+          fn(result);
+        }
+      }
+
+      function openRenameModal({ title, desc, initialValue, placeholder = "새 이름을 입력하세요", confirmText = "저장" }) {
+        return new Promise((resolve) => {
+          cmodalResolve = resolve;
+          cmodalTitle.textContent = title;
+          cmodalDesc.textContent = desc || "";
+          cmodalDesc.style.display = desc ? "block" : "none";
+          cmodalFolderList.style.display = "none";
+          cmodalFolderList.innerHTML = "";
+          cmodalInput.value = initialValue || "";
+          cmodalInput.placeholder = placeholder;
+          cmodalConfirmBtn.textContent = confirmText;
+          cmodalBackdrop.classList.add("show");
+          requestAnimationFrame(() => {
+            cmodalInput.focus();
+            cmodalInput.select();
+          });
+        });
+      }
+
+      function openMoveFolderModal(chapter) {
+        return new Promise((resolve) => {
+          const currentPathKey = getChapterFolderPath(chapter).join("/");
+          const folderPaths = Array.from(
+            new Set(chapters.map((c) => getChapterFolderPath(c).join("/")))
+          ).sort((a, b) => a.localeCompare(b, "ko", { numeric: true }));
+
+          cmodalResolve = resolve;
+          cmodalTitle.textContent = "폴더 이동";
+          cmodalDesc.textContent = `"${chapter.title}" 챕터를 이동할 폴더를 선택하거나 새 폴더 이름을 입력하세요.`;
+          cmodalDesc.style.display = "block";
+          cmodalConfirmBtn.textContent = "이동";
+          cmodalInput.value = currentPathKey;
+          cmodalInput.placeholder = "폴더 이름 (하위 폴더는 / 로 구분)";
+
+          cmodalFolderList.innerHTML = "";
+          for (const pathKey of folderPaths) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "folder-picker-item" + (pathKey === currentPathKey ? " selected" : "");
+            btn.innerHTML = `
+              <span class="folder-picker-name">${escapeHtml(pathKey)}</span>
+              ${pathKey === currentPathKey ? `<span>✓</span>` : ""}
+            `;
+            btn.addEventListener("click", () => {
+              cmodalInput.value = pathKey;
+              cmodalFolderList.querySelectorAll(".folder-picker-item").forEach((el) => el.classList.remove("selected"));
+              btn.classList.add("selected");
+            });
+            cmodalFolderList.appendChild(btn);
+          }
+          cmodalFolderList.style.display = folderPaths.length > 0 ? "block" : "none";
+          cmodalBackdrop.classList.add("show");
+          requestAnimationFrame(() => {
+            cmodalInput.focus();
+          });
+        });
+      }
+
+      cmodalCancelBtn.addEventListener("click", () => closeCupertinoModal(null));
+      cmodalBackdrop.addEventListener("click", (e) => {
+        if (e.target === cmodalBackdrop) closeCupertinoModal(null);
+      });
+      cmodalConfirmBtn.addEventListener("click", () => {
+        closeCupertinoModal(cmodalInput.value);
+      });
+      cmodalInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          closeCupertinoModal(cmodalInput.value);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closeCupertinoModal(null);
+        }
+      });
+
+      function attachLongPress(el, onTrigger) {
+        let timer = null;
+        let startX = 0;
+        let startY = 0;
+
+        const cancel = () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          el.classList.remove("pressing");
+        };
+
+        el.addEventListener("pointerdown", (e) => {
+          if (isEditMode) return;
+          if (e.target.closest("button")) return;
+          if (e.pointerType === "mouse") return;
+          startX = e.clientX;
+          startY = e.clientY;
+          el.classList.add("pressing");
+          timer = setTimeout(() => {
+            timer = null;
+            el.classList.remove("pressing");
+            el.dataset.longPressed = "1";
+            setTimeout(() => {
+              delete el.dataset.longPressed;
+            }, 400);
+            if (navigator.vibrate) navigator.vibrate(15);
+            onTrigger();
+          }, 450);
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!timer) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+            cancel();
+          }
+        });
+
+        el.addEventListener("pointerup", cancel);
+        el.addEventListener("pointercancel", cancel);
+        el.addEventListener("pointerleave", cancel);
+
+        el.addEventListener("contextmenu", (e) => {
+          if (isEditMode) return;
+          e.preventDefault();
+          cancel();
+          onTrigger();
+        });
+      }
+
+      async function renameFolderNode(node) {
+        const raw = await openRenameModal({
+          title: "폴더 이름 변경",
+          desc: "하위 챕터들의 폴더 경로가 함께 변경됩니다.",
+          initialValue: node.name,
+          placeholder: "새 폴더 이름"
+        });
+        if (raw === null) return;
+        const newName = raw.trim().replace(/[\\/]+/g, " ").trim();
+        if (!newName || newName === node.name) return;
+
+        const oldParts = node.pathKey.split("/");
+        const depth = oldParts.length - 1;
+        const newParts = [...oldParts];
+        newParts[depth] = newName;
+        const newPathKey = newParts.join("/");
+
+        const targetIds = new Set(collectChapterIds(node));
+        let updated = 0;
+        for (const ch of chapters) {
+          if (!targetIds.has(ch.id)) continue;
+          const parts = [...getChapterFolderPath(ch)];
+          parts[depth] = newName;
+          ch.folderPath = parts;
+          ch.bookTitle = parts[0];
+          await dbPutChapter(ch);
+          updated++;
+        }
+
+        // 접힘 상태 키도 새 경로로 이관
+        const nextCollapsed = new Set();
+        for (const key of collapsedFolders) {
+          if (key === node.pathKey) nextCollapsed.add(newPathKey);
+          else if (key.startsWith(node.pathKey + "/")) {
+            nextCollapsed.add(newPathKey + key.slice(node.pathKey.length));
+          } else {
+            nextCollapsed.add(key);
+          }
+        }
+        collapsedFolders.clear();
+        nextCollapsed.forEach((k) => collapsedFolders.add(k));
+
+        await refreshLibrary();
+        if (currentChapter && targetIds.has(currentChapter.id)) {
+          const refreshed = chapters.find((c) => c.id === currentChapter.id);
+          if (refreshed) {
+            currentChapter = refreshed;
+            navSubtitle.textContent = `${getChapterFolderPath(currentChapter).join(" / ")} · ${currentChapter.segments.length}문장`;
+            updateMediaSessionMetadata();
+          }
+        }
+        showToast(`폴더 이름을 "${newName}"(으)로 변경했습니다. (${updated}개 챕터)`);
+      }
+
+      async function renameChapterItem(ch) {
+        const raw = await openRenameModal({
+          title: "챕터 이름 변경",
+          desc: "표시 제목만 변경되며 원본 파일명과 자막 매칭 정보는 유지됩니다.",
+          initialValue: ch.title,
+          placeholder: "새 챕터 이름"
+        });
+        if (raw === null) return;
+        const newTitle = raw.trim();
+        if (!newTitle || newTitle === ch.title) return;
+
+        ch.title = newTitle;
+        await dbPutChapter(ch);
+        await refreshLibrary();
+        if (currentChapter && currentChapter.id === ch.id) {
+          currentChapter = chapters.find((c) => c.id === ch.id) || ch;
+          navTitle.textContent = currentChapter.title;
+          updateMiniPlayerUI();
+          updateMediaSessionMetadata();
+        }
+        showToast(`"${newTitle}"(으)로 변경했습니다.`);
+      }
+
+      async function moveChapterToFolder(ch) {
+        const raw = await openMoveFolderModal(ch);
+        if (raw === null) return;
+        const parts = raw
+          .split(/[\\/]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (parts.length === 0) {
+          showToast("올바른 폴더 이름을 입력해주세요.");
+          return;
+        }
+        const nextKey = parts.join("/");
+        if (nextKey === getChapterFolderPath(ch).join("/")) return;
+
+        ch.folderPath = parts;
+        ch.bookTitle = parts[0];
+        await dbPutChapter(ch);
+        await refreshLibrary();
+        if (currentChapter && currentChapter.id === ch.id) {
+          currentChapter = chapters.find((c) => c.id === ch.id) || ch;
+          navSubtitle.textContent = `${getChapterFolderPath(currentChapter).join(" / ")} · ${currentChapter.segments.length}문장`;
+          updateMediaSessionMetadata();
+        }
+        showToast(`"${nextKey}" 폴더로 이동했습니다.`);
+      }
+
+      async function resetChapterProgress(ch) {
+        ch.lastTime = 0;
+        await dbPutChapter(ch);
+        if (currentChapter && currentChapter.id === ch.id) {
+          clearLoopTimer();
+          audioPlayer.currentTime = 0;
+          scrubber.value = "0";
+          currentTimeLabel.textContent = "00:00";
+          syncActiveCardByTime(0, true);
+          updateMiniPlayerUI();
+        }
+        await refreshLibrary();
+        showToast(`"${ch.title}" 재생 위치를 처음으로 초기화했습니다.`);
+      }
+
+      function openFolderActionSheet(node) {
+        const allIds = collectChapterIds(node);
+        openActionSheet(node.name, `폴더 · ${allIds.length}개 챕터`, [
+          {
+            label: "폴더 이름 변경",
+            onClick: () => renameFolderNode(node)
+          },
+          {
+            label: `폴더 삭제 (${allIds.length}개 챕터)`,
+            danger: true,
+            onClick: async () => {
+              if (!confirm(`"${node.name}" 폴더와 하위 ${allIds.length}개 챕터를 서재에서 삭제할까요?\n(기기 원본 파일은 삭제되지 않습니다.)`)) return;
+              await deleteChaptersByIds(allIds);
+            }
+          }
+        ]);
+      }
+
+      function openChapterActionSheet(ch) {
+        const sub = ch.duration > 0
+          ? `${formatTime(ch.lastTime)} / ${formatTime(ch.duration)} · ${ch.segments.length}문장`
+          : `${ch.segments.length}문장`;
+        openActionSheet(ch.title, sub, [
+          {
+            label: "이름 변경",
+            onClick: () => renameChapterItem(ch)
+          },
+          {
+            label: "폴더 이동",
+            onClick: () => moveChapterToFolder(ch)
+          },
+          {
+            label: "재생 위치 초기화",
+            onClick: () => resetChapterProgress(ch)
+          },
+          {
+            label: "삭제",
+            danger: true,
+            onClick: async () => {
+              if (!confirm(`"${ch.title}" 챕터를 앱 내장 서재에서 삭제할까요?\n(기기 원본 파일은 삭제되지 않습니다.)`)) return;
+              await deleteChaptersByIds([ch.id]);
+            }
+          }
+        ]);
+      }
+
       /* ================= 서재 트리 구조 렌더링 & 다중 삭제 ================= */
       function buildFolderTree(chapterList) {
         const root = { name: "", pathKey: "", children: new Map(), chapters: [] };
@@ -2314,11 +2946,19 @@
           ${
             isEditMode
               ? `<button class="tree-folder-select-btn" type="button">${allSelected ? "해제" : "폴더선택"}</button>`
-              : `<span class="tree-folder-count">${allIds.length}</span>`
+              : `<span class="tree-folder-count">${allIds.length}</span>
+                 <button class="item-more-btn folder-more-btn" type="button" title="폴더 관리" aria-label="폴더 더보기">${MORE_ICON_SVG}</button>`
           }
         `;
 
         headerEl.addEventListener("click", (e) => {
+          if (headerEl.dataset.longPressed === "1") return;
+          const moreBtn = e.target.closest(".folder-more-btn");
+          if (moreBtn) {
+            e.stopPropagation();
+            openFolderActionSheet(node);
+            return;
+          }
           const selBtn = e.target.closest(".tree-folder-select-btn");
           if (selBtn) {
             e.stopPropagation();
@@ -2331,6 +2971,8 @@
           else collapsedFolders.add(node.pathKey);
           folderEl.classList.toggle("open");
         });
+
+        attachLongPress(headerEl, () => openFolderActionSheet(node));
 
         const childrenEl = document.createElement("div");
         childrenEl.className = "tree-children";
@@ -2381,14 +3023,17 @@
               ${
                 isEditMode
                   ? ""
-                  : `<button class="chapter-delete-btn" type="button" title="서재에서 삭제" aria-label="삭제">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-                    </button>`
+                  : `<button class="item-more-btn chapter-more-btn" type="button" title="챕터 관리" aria-label="더보기">${MORE_ICON_SVG}</button>`
               }
             `;
 
             itemEl.addEventListener("click", (e) => {
-              if (e.target.closest(".chapter-delete-btn")) return;
+              if (itemEl.dataset.longPressed === "1") return;
+              if (e.target.closest(".chapter-more-btn")) {
+                e.stopPropagation();
+                openChapterActionSheet(ch);
+                return;
+              }
               if (isEditMode) {
                 if (selectedChapterIds.has(ch.id)) selectedChapterIds.delete(ch.id);
                 else selectedChapterIds.add(ch.id);
@@ -2398,14 +3043,7 @@
               }
             });
 
-            const delBtn = itemEl.querySelector(".chapter-delete-btn");
-            if (delBtn) {
-              delBtn.addEventListener("click", async (e) => {
-                e.stopPropagation();
-                if (!confirm(`"${ch.title}" 챕터를 앱 내장 서재에서 삭제할까요?\n(기기 원본 파일은 삭제되지 않습니다.)`)) return;
-                await deleteChaptersByIds([ch.id]);
-              });
-            }
+            attachLongPress(itemEl, () => openChapterActionSheet(ch));
 
             listEl.appendChild(itemEl);
           }
@@ -3373,6 +4011,14 @@
         const tag = document.activeElement?.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA") return;
         if (e.key === "Escape") {
+          if (cmodalBackdrop.classList.contains("show")) {
+            closeCupertinoModal(null);
+            return;
+          }
+          if (actionSheetBackdrop.classList.contains("show")) {
+            closeActionSheet();
+            return;
+          }
           if (speedPopover.classList.contains("show")) {
             speedPopover.classList.remove("show");
             speedBtn.classList.remove("open");
