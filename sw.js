@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "shadowbook-";
-const CACHE_NAME = "shadowbook-v1.6.0";
+const CACHE_NAME = "shadowbook-v1.6.1";
 const APP_SHELL = [
   "./",
   "./index.html",
