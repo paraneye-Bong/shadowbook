@@ -12,7 +12,7 @@ Windows PC (RTX 3060 12GB)에서 영어 오디오북 MP3를 **문장 단위 정�
 
 2. **독립 가상환경 생성 및 WhisperX(CUDA) 설치**:
    ```powershell
-   cd F:\Antigravity-test\English_shadowing
+   cd <프로젝트_폴더>
    python -m venv tools\.venv
    .\tools\.venv\Scripts\Activate.ps1
    pip install --upgrade pip
@@ -43,4 +43,33 @@ python tools\transcribe.py "C:\경로\The_Little_Prince"
 ```powershell
 python tools\transcribe.py "C:\경로\Chapter01.mp3" --no-translate
 python tools\transcribe.py "C:\경로\Chapter01.json" --translate-only
+```
+
+---
+
+## 3. MP3 전처리(자르기·합치기·쪼개기) 도구 (`tools/audio_edit.py` & 통합 GUI)
+
+`tools/transcribe_gui.py` (또는 루트의 `ShadowBook_자막생성기.bat`)를 실행하면 **`[1. MP3 자르기 · 합치기]`** 탭과 **`[2. 자막(.json) 생성]`** 탭을 한 창에서 사용할 수 있습니다.
+
+- **작업 모드 3종**:
+  - `merge`: 여러 트랙(또는 지정 구간)을 순서대로 1개 MP3로 합치기
+  - `trim`: 파일별 지정 구간만 남기기(중간 구간 도려내기 포함)
+  - `split`: 한 파일의 여러 구간을 `원본명_01.mp3`, `_02.mp3`로 분할
+- **보조 기능**: FFmpeg `silencedetect` 기반 **무음 경계 찾기**, `ffplay` 기반 **시작·끝 4초 미리듣기**, **TSV 붙여넣기 / JSON·TSV 작업표 저장·불러오기**.
+- **안전장치**: 기본 출력 경로를 `.env`의 `SHADOWBOOK_AUDIO_DIR` 바깥 형제 폴더(`<폴더명>_edited`)로 분리 미러링하며, 원본 덮어쓰기 원천 차단 및 임시 파일(`.tmp`) 원자적 저장을 적용합니다.
+- **인코딩 기본값**: 브라우저 시킹 및 WhisperX 타임스탬프 싱크 정밀도를 위해 `libmp3lame` 192k CBR 재인코딩(`-vn` 앨범아트 제거)을 기본으로 하며, 구간 간 무음(`0~1.5초`), 음량 균일화(`loudnorm`), 빠른 무손실 복사(`-c copy`)를 선택할 수 있습니다.
+
+### CLI 단독 사용 예시
+```powershell
+# 폴더 내 트랙들을 1개 MP3로 합치기 (0.5초 무음 간격, <오디오루트>_edited 자동 저장)
+python tools\audio_edit.py "F:\경로\Book01" --mode merge --gap 0.5
+
+# 단일 파일에서 필요한 구간만 발라내기 (중간 구간 제거)
+python tools\audio_edit.py "F:\경로\Track01.mp3" --mode trim --segments "0:12-2:10, 2:45-끝"
+
+# 긴 무음 경계 타임스탬프 탐지
+python tools\audio_edit.py --detect-silence "F:\경로\Track01.mp3" --min-silence 1.2
+
+# 저장된 JSON/TSV 작업표로 일괄 실행
+python tools\audio_edit.py --recipe "F:\경로\recipe.json"
 ```
