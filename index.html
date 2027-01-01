@@ -82,6 +82,7 @@
     .app-shell {
       display: flex;
       height: 100%;
+      height: 100dvh;
       width: 100%;
       overflow: hidden;
       position: relative;
@@ -1629,25 +1630,156 @@
       flex-wrap: wrap;
     }
 
-    .delay-select {
-      display: inline-flex;
-      background: rgba(118, 118, 128, 0.12);
-      border-radius: var(--radius-pill);
-      padding: 2px;
+    .study-popover-wrap {
+      position: relative;
     }
 
-    .delay-opt {
-      padding: 4px 8px;
+    .study-opt-btn {
+      padding: 6px 10px;
       border-radius: var(--radius-pill);
-      font-size: 0.74rem;
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--label-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .study-opt-btn:hover,
+    .study-opt-btn.open {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .study-opt-btn.has-offset {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .study-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 12px);
+      width: 280px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-glass-strong);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--separator);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-float);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 65;
+    }
+
+    .study-popover.show {
+      display: flex;
+    }
+
+    .study-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .study-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--label-secondary);
     }
 
-    .delay-opt.active {
+    .study-seg-row {
+      display: grid;
+      gap: 4px;
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .study-seg-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .study-seg-row.cols-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .study-seg-btn {
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--label-secondary);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .study-seg-btn.active {
       background: var(--bg-elevated);
       color: var(--label-primary);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .sync-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-step-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--label-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sync-step-btn:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .sync-val-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sync-reset-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--label-secondary);
+      background: rgba(118, 118, 128, 0.1);
+    }
+
+    .footer-backup-btn {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--label-primary);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .footer-backup-btn:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
     }
 
     .shortcut-hint {
@@ -1765,6 +1897,54 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* PWA 새 버전 업데이트 알림 바 */
+    .update-banner {
+      position: fixed;
+      bottom: calc(16px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 28, 30, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 210;
+      max-width: 92vw;
+    }
+
+    .update-banner.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .update-banner-btn {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .update-banner-close {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.9rem;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+
     /* ================= 모바일 / 폴드7 접은·펼친 화면 반응형 (PC 960px+만 상시 2단 서재) ================= */
     @media (max-width: 959px) {
       .sidebar {
@@ -1817,17 +1997,28 @@
       }
 
       .transport-center {
-        gap: 6px;
+        gap: 14px;
+      }
+
+      /* 폴드7 접은 화면(<640px): 한 손 오터치 방지를 위해 ±5초와 앱 내 볼륨 숨김 */
+      #back5Btn,
+      #fwd5Btn,
+      .vol-wrap {
+        display: none;
       }
 
       .ctrl-btn {
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
       }
 
       .play-btn {
-        width: 44px;
-        height: 44px;
+        width: 48px;
+        height: 48px;
+      }
+
+      .study-toolbar {
+        justify-content: center;
       }
 
       .sync-pill {
@@ -1872,6 +2063,7 @@
         </div>
         <input type="file" id="fileImportInput" multiple accept="audio/*,.mp3,.m4a,.m4b,.wav,.ogg,.flac,.aac,.opus,.json,.srt,.vtt">
         <input type="file" id="folderImportInput" webkitdirectory directory multiple>
+        <input type="file" id="backupImportInput" accept=".json,application/json">
       </div>
 
       <div class="sidebar-content" id="libraryList"></div>
@@ -2008,10 +2200,49 @@
                 <button class="pill-toggle active-orange" id="blindKoBtn" type="button" title="한글 해석 가리기 (K)">KO 가림</button>
                 <button class="pill-toggle" id="repeatBtn" type="button" title="문장/구간 반복 (R)">반복</button>
 
-                <div class="delay-select" id="delaySelect" title="반복 시 끝 호흡 대기 시간">
-                  <button class="delay-opt" data-delay="0" type="button">0초</button>
-                  <button class="delay-opt active" data-delay="1000" type="button">1초</button>
-                  <button class="delay-opt" data-delay="2000" type="button">2초</button>
+                <div class="study-popover-wrap">
+                  <button class="study-opt-btn" id="studyOptBtn" type="button" title="반복 횟수, 호흡 대기, 자막 싱크 보정">
+                    <span id="studyOptLabel">1초 · ∞</span>
+                  </button>
+                  <div class="study-popover" id="studyPopover">
+                    <div class="study-sec">
+                      <div class="study-sec-head">
+                        <span>반복 횟수</span>
+                        <span id="repeatCountHint">계속 반복</span>
+                      </div>
+                      <div class="study-seg-row cols-3" id="repeatCountGroup">
+                        <button class="study-seg-btn" data-count="1" type="button">1회→다음</button>
+                        <button class="study-seg-btn" data-count="3" type="button">3회→다음</button>
+                        <button class="study-seg-btn active" data-count="0" type="button">무한</button>
+                      </div>
+                    </div>
+
+                    <div class="study-sec">
+                      <div class="study-sec-head">
+                        <span>호흡 대기</span>
+                        <span id="delayModeHint">고정 1초</span>
+                      </div>
+                      <div class="study-seg-row cols-5" id="delayModeGroup">
+                        <button class="study-seg-btn" data-delay-mode="fixed:0" type="button">0초</button>
+                        <button class="study-seg-btn active" data-delay-mode="fixed:1000" type="button">1초</button>
+                        <button class="study-seg-btn" data-delay-mode="fixed:2000" type="button">2초</button>
+                        <button class="study-seg-btn" data-delay-mode="ratio:1.0" type="button">×1.0</button>
+                        <button class="study-seg-btn" data-delay-mode="ratio:1.2" type="button">×1.2</button>
+                      </div>
+                    </div>
+
+                    <div class="study-sec">
+                      <div class="study-sec-head">
+                        <span>챕터 자막 싱크 보정</span>
+                        <button class="sync-reset-btn" id="syncResetBtn" type="button">초기화</button>
+                      </div>
+                      <div class="sync-stepper">
+                        <button class="sync-step-btn" id="syncMinusBtn" type="button">-0.1초</button>
+                        <span class="sync-val-pill" id="syncOffsetVal">0.0초</span>
+                        <button class="sync-step-btn" id="syncPlusBtn" type="button">+0.1초</button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2060,6 +2291,11 @@
     </div>
   </div>
 
+  <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+    <span>새 버전이 준비되었습니다</span>
+    <button class="update-banner-btn" id="updateReloadBtn" type="button">새로고침</button>
+    <button class="update-banner-close" id="updateDismissBtn" type="button" aria-label="닫기">✕</button>
+  </div>
   <div class="toast" id="toast"></div>
   <audio id="audioPlayer" preload="metadata"></audio>
 
@@ -2069,8 +2305,9 @@
 
       /* ================= 상수 & 상태 ================= */
       const DB_NAME = "ShadowBookDB";
-      const DB_VERSION = 1;
+      const DB_VERSION = 2;
       const STORE_CHAPTERS = "chapters";
+      const STORE_AUDIO = "audioBlobs";
       const AUDIO_EXT_RE = /\.(mp3|m4a|m4b|wav|ogg|flac|aac|opus)$/i;
       const SCRIPT_EXT_RE = /\.(json|srt|vtt)$/i;
 
@@ -2079,6 +2316,12 @@
       let currentChapter = null;
       let currentAudioUrl = null;
       let activeIndex = -1;
+      let openChapterSeq = 0;
+      let currentMetadataHandler = null;
+      let storageInfoText = "오프라인 서재";
+      let isStoragePersisted = false;
+      let waitingSwWorker = null;
+      let suppressNextPopstate = false;
 
       // 서재 편집(다중 삭제) & 트리 접힘 상태 (localStorage 영구 보존)
       const COLLAPSED_STORAGE_KEY = "shadowbook_collapsed_folders";
@@ -2106,14 +2349,46 @@
         } catch (_) {}
       }
 
-      // 반복(단일 또는 연속 구간 A~B) 상태
+      // 반복(단일 또는 연속 구간 A~B) 및 쉐도잉 설정 상태
+      const STUDY_OPTS_STORAGE_KEY = "shadowbook_study_opts";
       let isRepeatMode = false;
       let loopStartIdx = -1;
       let loopEndIdx = -1;
       let repeatDelayMs = 1000;
+      let delayMode = "fixed"; // "fixed" | "ratio"
+      let delayRatio = 1.0;
+      let repeatCountLimit = 0; // 0 = 무한, 1 = 1회 후 다음, 3 = 3회 후 다음
+      let repeatDoneCount = 0;
       let isLoopWaiting = false;
       let loopTimerId = null;
       let rafId = null;
+
+      function loadStudyOptions() {
+        try {
+          const raw = localStorage.getItem(STUDY_OPTS_STORAGE_KEY);
+          if (!raw) return;
+          const opts = JSON.parse(raw);
+          if (opts.delayMode === "ratio" && Number.isFinite(Number(opts.delayRatio))) {
+            delayMode = "ratio";
+            delayRatio = Number(opts.delayRatio);
+          } else if (Number.isFinite(Number(opts.repeatDelayMs))) {
+            delayMode = "fixed";
+            repeatDelayMs = Number(opts.repeatDelayMs);
+          }
+          if ([0, 1, 3].includes(Number(opts.repeatCountLimit))) {
+            repeatCountLimit = Number(opts.repeatCountLimit);
+          }
+        } catch (_) {}
+      }
+
+      function saveStudyOptions() {
+        try {
+          localStorage.setItem(
+            STUDY_OPTS_STORAGE_KEY,
+            JSON.stringify({ delayMode, repeatDelayMs, delayRatio, repeatCountLimit })
+          );
+        } catch (_) {}
+      }
 
       // EN/KO 가림 기본값 ON
       let isBlindEn = true;
@@ -2125,6 +2400,7 @@
 
       let wakeLockWanted = true;
       let wakeLockSentinel = null;
+      let wakeLockActive = false;
       let toastTimer = null;
 
       /* ================= DOM 참조 ================= */
@@ -2134,6 +2410,7 @@
       const editLibraryBtn = document.getElementById("editLibraryBtn");
       const fileImportInput = document.getElementById("fileImportInput");
       const folderImportInput = document.getElementById("folderImportInput");
+      const backupImportInput = document.getElementById("backupImportInput");
       const backLibraryBtn = document.getElementById("backLibraryBtn");
 
       const actionSheetBackdrop = document.getElementById("actionSheetBackdrop");
@@ -2196,8 +2473,21 @@
       const repeatBtn = document.getElementById("repeatBtn");
       const blindEnBtn = document.getElementById("blindEnBtn");
       const blindKoBtn = document.getElementById("blindKoBtn");
-      const delaySelect = document.getElementById("delaySelect");
+      const studyOptBtn = document.getElementById("studyOptBtn");
+      const studyOptLabel = document.getElementById("studyOptLabel");
+      const studyPopover = document.getElementById("studyPopover");
+      const repeatCountGroup = document.getElementById("repeatCountGroup");
+      const repeatCountHint = document.getElementById("repeatCountHint");
+      const delayModeGroup = document.getElementById("delayModeGroup");
+      const delayModeHint = document.getElementById("delayModeHint");
+      const syncMinusBtn = document.getElementById("syncMinusBtn");
+      const syncPlusBtn = document.getElementById("syncPlusBtn");
+      const syncResetBtn = document.getElementById("syncResetBtn");
+      const syncOffsetVal = document.getElementById("syncOffsetVal");
       const toastEl = document.getElementById("toast");
+      const updateBanner = document.getElementById("updateBanner");
+      const updateReloadBtn = document.getElementById("updateReloadBtn");
+      const updateDismissBtn = document.getElementById("updateDismissBtn");
 
       /* ================= 유틸리티 ================= */
       function showToast(msg) {
@@ -2244,14 +2534,63 @@
         return [ch.bookTitle || "내 오디오북"];
       }
 
-      /* ================= IndexedDB 서재 저장소 ================= */
+      /* ================= IndexedDB 서재 저장소 (v2: 메타/오디오 분리) ================= */
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return "0MB";
+        if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)}GB`;
+        return `${Math.max(1, Math.round(bytes / (1024 * 1024)))}MB`;
+      }
+
+      function handleDbError(err, fallbackMsg = "저장 중 오류가 발생했습니다.") {
+        if (err && (err.name === "QuotaExceededError" || /quota/i.test(err.message || ""))) {
+          showToast("저장 공간이 부족합니다. 서재에서 필요 없는 챕터를 정리해주세요.");
+          return;
+        }
+        showToast(fallbackMsg);
+      }
+
+      function stripAudioBlob(chapter) {
+        const meta = { ...chapter };
+        delete meta.audioBlob;
+        return meta;
+      }
+
       function openDB() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(DB_NAME, DB_VERSION);
           req.onupgradeneeded = (e) => {
             const database = e.target.result;
+            const tx = e.target.transaction;
             if (!database.objectStoreNames.contains(STORE_CHAPTERS)) {
               database.createObjectStore(STORE_CHAPTERS, { keyPath: "id" });
+            }
+            if (!database.objectStoreNames.contains(STORE_AUDIO)) {
+              database.createObjectStore(STORE_AUDIO, { keyPath: "id" });
+            }
+
+            // v1 -> v2 무손실 마이그레이션: 기존 chapters 레코드의 audioBlob을 audioBlobs 스토어로 분리
+            if (e.oldVersion > 0 && e.oldVersion < 2) {
+              const chStore = tx.objectStore(STORE_CHAPTERS);
+              const audioStore = tx.objectStore(STORE_AUDIO);
+              const cursorReq = chStore.openCursor();
+              cursorReq.onsuccess = (ev) => {
+                const cursor = ev.target.result;
+                if (!cursor) return;
+                const val = cursor.value;
+                if (val && val.audioBlob) {
+                  audioStore.put({
+                    id: val.id,
+                    blob: val.audioBlob,
+                    name: val.audioName || "",
+                    type: val.audioType || val.audioBlob.type || "audio/mpeg",
+                    size: val.audioBlob.size || 0
+                  });
+                  const meta = { ...val, audioSize: val.audioBlob.size || 0 };
+                  delete meta.audioBlob;
+                  cursor.update(meta);
+                }
+                cursor.continue();
+              };
             }
           };
           req.onsuccess = () => resolve(req.result);
@@ -2265,25 +2604,87 @@
           const req = tx.objectStore(STORE_CHAPTERS).getAll();
           req.onsuccess = () => resolve(req.result || []);
           req.onerror = () => reject(req.error);
+          tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
+        });
+      }
+
+      function dbGetAudioBlob(id) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_AUDIO, "readonly");
+          const req = tx.objectStore(STORE_AUDIO).get(id);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => reject(req.error);
+          tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
         });
       }
 
       function dbPutChapter(chapter) {
         return new Promise((resolve, reject) => {
           const tx = db.transaction(STORE_CHAPTERS, "readwrite");
-          const req = tx.objectStore(STORE_CHAPTERS).put(chapter);
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
+          tx.objectStore(STORE_CHAPTERS).put(stripAudioBlob(chapter));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
+        });
+      }
+
+      function dbPutChapterWithAudio(chapter, audioBlob) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction([STORE_CHAPTERS, STORE_AUDIO], "readwrite");
+          const meta = stripAudioBlob(chapter);
+          meta.audioSize = audioBlob ? (audioBlob.size || 0) : (meta.audioSize || 0);
+          tx.objectStore(STORE_CHAPTERS).put(meta);
+          if (audioBlob) {
+            tx.objectStore(STORE_AUDIO).put({
+              id: meta.id,
+              blob: audioBlob,
+              name: meta.audioName || "",
+              type: meta.audioType || audioBlob.type || "audio/mpeg",
+              size: audioBlob.size || 0
+            });
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
         });
       }
 
       function dbDeleteChapter(id) {
         return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_CHAPTERS, "readwrite");
-          const req = tx.objectStore(STORE_CHAPTERS).delete(id);
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
+          const tx = db.transaction([STORE_CHAPTERS, STORE_AUDIO], "readwrite");
+          tx.objectStore(STORE_CHAPTERS).delete(id);
+          tx.objectStore(STORE_AUDIO).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
         });
+      }
+
+      async function requestStoragePersistence() {
+        if (!navigator.storage || typeof navigator.storage.persisted !== "function") return;
+        try {
+          isStoragePersisted = await navigator.storage.persisted();
+          if (!isStoragePersisted && typeof navigator.storage.persist === "function") {
+            isStoragePersisted = await navigator.storage.persist();
+          }
+        } catch (_) {}
+      }
+
+      async function refreshStorageUsage() {
+        if (!navigator.storage || typeof navigator.storage.estimate !== "function") {
+          storageInfoText = "오프라인 서재";
+          return;
+        }
+        try {
+          const est = await navigator.storage.estimate();
+          const used = est && typeof est.usage === "number" ? est.usage : 0;
+          const badge = isStoragePersisted ? " · 보호됨" : "";
+          storageInfoText = `저장 ${formatBytes(used)}${badge}`;
+          if (!isEditMode) {
+            const rightSpan = sidebarFooter.querySelector(".storage-usage-label");
+            if (rightSpan) rightSpan.textContent = storageInfoText;
+          }
+        } catch (_) {}
       }
 
       /* ================= 스크립트 파싱 (JSON / SRT / VTT) ================= */
@@ -2341,6 +2742,24 @@
         return segments;
       }
 
+      function sanitizeSegments(list) {
+        const cleaned = [];
+        for (const s of list || []) {
+          if (!s) continue;
+          const start = Number(s.start);
+          let end = Number(s.end);
+          if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0) continue;
+          if (end <= start) end = start + 0.1;
+          const en = String(s.en || s.text || "").trim();
+          const ko = String(s.ko || "").trim();
+          if (!en && !ko) continue;
+          cleaned.push({ id: 0, start, end, en, ko });
+        }
+        cleaned.sort((a, b) => a.start - b.start || a.end - b.end);
+        cleaned.forEach((s, idx) => { s.id = idx; });
+        return cleaned;
+      }
+
       function parseScriptText(rawText) {
         const trimmed = rawText.replace(/^\uFEFF/, "").trim();
         if (!trimmed) return [];
@@ -2348,19 +2767,10 @@
           try {
             const parsed = JSON.parse(trimmed);
             const list = Array.isArray(parsed) ? parsed : (parsed.segments || []);
-            return list
-              .filter((s) => s && typeof s.start === "number" && typeof s.end === "number")
-              .map((s, idx) => ({
-                id: idx,
-                start: Number(s.start),
-                end: Number(s.end),
-                en: String(s.en || s.text || "").trim(),
-                ko: String(s.ko || "").trim()
-              }))
-              .filter((s) => s.en || s.ko);
+            return sanitizeSegments(list);
           } catch (_) {}
         }
-        return parseSRT(trimmed);
+        return sanitizeSegments(parseSRT(trimmed));
       }
 
       /* ================= 샘플 챕터 생성 ================= */
@@ -2402,14 +2812,15 @@
       }
 
       async function loadDemoChapter() {
+        const demoBlob = createSampleWavBlob(18);
         const demo = {
           id: generateId(),
           bookTitle: "체험 샘플",
           folderPath: ["체험 샘플", "The Little Prince"],
           title: "01. Chapter One (미리보기)",
-          audioBlob: createSampleWavBlob(18),
           audioName: "01. Chapter One (미리보기).wav",
           audioType: "audio/wav",
+          audioSize: demoBlob.size,
           duration: 18,
           lastTime: 0,
           playbackRate: 1.0,
@@ -2424,10 +2835,55 @@
             { id: 4, start: 14.4, end: 17.95, en: "Grown-ups never understand anything by themselves, and it is tiresome for children.", ko: "어른들은 혼자서는 아무것도 이해하지 못해서 아이들이 매번 설명해 주어야 한다." }
           ]
         };
-        await dbPutChapter(demo);
-        await refreshLibrary();
-        openChapter(demo.id, true);
-        showToast("샘플 챕터를 서재에 추가했습니다.");
+        try {
+          await dbPutChapterWithAudio(demo, demoBlob);
+          await refreshLibrary();
+          refreshStorageUsage();
+          openChapter(demo.id, true);
+          showToast("샘플 챕터를 서재에 추가했습니다.");
+        } catch (err) {
+          handleDbError(err, "샘플 챕터 저장에 실패했습니다.");
+        }
+      }
+
+      function openChapterPickerModal(filename, candidates) {
+        return new Promise((resolve) => {
+          let chosenId = candidates[0]?.id || null;
+          cmodalResolve = (val) => resolve(val ? chosenId : null);
+          cmodalTitle.textContent = "자막 연결 대상 선택";
+          cmodalDesc.textContent = `"${filename}"과 이름이 같은 챕터가 여러 개 있습니다. 연결할 챕터를 선택하세요.`;
+          cmodalDesc.style.display = "block";
+          cmodalInput.style.display = "none";
+          cmodalConfirmBtn.textContent = "연결";
+          cmodalFolderList.innerHTML = "";
+          for (const ch of candidates) {
+            const pathLabel = `${getChapterFolderPath(ch).join(" / ")} / ${ch.title}`;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "folder-picker-item" + (ch.id === chosenId ? " selected" : "");
+            btn.innerHTML = `
+              <span class="folder-picker-name">${escapeHtml(pathLabel)}</span>
+              ${ch.id === chosenId ? `<span>✓</span>` : ""}
+            `;
+            btn.addEventListener("click", () => {
+              chosenId = ch.id;
+              cmodalFolderList.querySelectorAll(".folder-picker-item").forEach((el) => {
+                el.classList.remove("selected");
+                const mark = el.querySelector(".picker-check");
+                if (mark) mark.remove();
+              });
+              btn.classList.add("selected");
+              const span = document.createElement("span");
+              span.className = "picker-check";
+              span.textContent = "✓";
+              btn.appendChild(span);
+            });
+            cmodalFolderList.appendChild(btn);
+          }
+          cmodalFolderList.style.display = "block";
+          pushMobileOverlayState();
+          cmodalBackdrop.classList.add("show");
+        });
       }
 
       /* ================= 파일 & 폴더 가져오기 + 사후 자막 자동 매칭 ================= */
@@ -2436,54 +2892,84 @@
         if (files.length === 0) return;
 
         const audioEntries = [];
+        const scriptEntries = [];
         const scriptByPathStem = new Map();
         const scriptByStem = new Map();
 
         for (const f of files) {
           const relPath = f.webkitRelativePath || "";
           const parts = relPath ? relPath.split("/").filter(Boolean) : [];
-          const folderPath = parts.length > 1 ? parts.slice(0, -1) : ["내 오디오북"];
+          const hasRelPath = parts.length > 1;
+          const folderPath = hasRelPath ? parts.slice(0, -1) : ["내 오디오북"];
           const pathKey = folderPath.join("/");
           const stem = stripExt(f.name).toLowerCase();
 
           if (AUDIO_EXT_RE.test(f.name) || (f.type && f.type.startsWith("audio/"))) {
             audioEntries.push({ file: f, folderPath, pathKey, stem });
           } else if (SCRIPT_EXT_RE.test(f.name)) {
+            scriptEntries.push({ file: f, hasRelPath, pathKey, stem });
             scriptByPathStem.set(`${pathKey}::${stem}`, f);
             scriptByStem.set(stem, f);
           }
         }
 
-        // 1) 자막 파일만 올렸을 때: 서재의 기존 챕터들과 파일명 자동 매칭
-        if (audioEntries.length === 0 && scriptByStem.size > 0) {
+        // 1) 자막 파일만 올렸을 때: 경로+파일명 우선, 동명 챕터 중복 시 사용자 선택
+        if (audioEntries.length === 0 && scriptEntries.length > 0) {
           let matchedCount = 0;
-          for (const ch of chapters) {
-            const chStem = stripExt(ch.audioName || ch.title).toLowerCase();
-            const chPathKey = getChapterFolderPath(ch).join("/");
-            const matchedFile = scriptByPathStem.get(`${chPathKey}::${chStem}`) || scriptByStem.get(chStem);
-            if (matchedFile) {
-              const segs = parseScriptText(await matchedFile.text());
-              if (segs.length > 0) {
-                ch.segments = segs;
-                await dbPutChapter(ch);
+          for (const entry of scriptEntries) {
+            const segs = parseScriptText(await entry.file.text());
+            if (segs.length === 0) continue;
+
+            let target = null;
+            if (entry.hasRelPath) {
+              target = chapters.find(
+                (ch) =>
+                  getChapterFolderPath(ch).join("/") === entry.pathKey &&
+                  stripExt(ch.audioName || ch.title).toLowerCase() === entry.stem
+              );
+            }
+            if (!target) {
+              const sameStem = chapters.filter(
+                (ch) => stripExt(ch.audioName || ch.title).toLowerCase() === entry.stem
+              );
+              if (sameStem.length === 1) {
+                target = sameStem[0];
+              } else if (sameStem.length > 1) {
+                const pickedId = await openChapterPickerModal(entry.file.name, sameStem);
+                if (pickedId) target = sameStem.find((c) => c.id === pickedId) || null;
+              }
+            }
+
+            if (target) {
+              target.segments = segs;
+              try {
+                await dbPutChapter(target);
                 matchedCount++;
+              } catch (err) {
+                handleDbError(err, "자막 저장에 실패했습니다.");
+                break;
               }
             }
           }
 
           // 이름 매칭 실패 + 자막 1개 + 현재 열린 챕터가 있으면 현재 챕터에 바로 연결
-          if (matchedCount === 0 && scriptByStem.size === 1 && currentChapter) {
-            const onlyFile = Array.from(scriptByStem.values())[0];
+          if (matchedCount === 0 && scriptEntries.length === 1 && currentChapter) {
+            const onlyFile = scriptEntries[0].file;
             const segs = parseScriptText(await onlyFile.text());
             if (segs.length > 0) {
               currentChapter.segments = segs;
-              await dbPutChapter(currentChapter);
-              matchedCount = 1;
+              try {
+                await dbPutChapter(currentChapter);
+                matchedCount = 1;
+              } catch (err) {
+                handleDbError(err, "자막 저장에 실패했습니다.");
+              }
             }
           }
 
           if (matchedCount > 0) {
             await refreshLibrary();
+            refreshStorageUsage();
             if (currentChapter) {
               const updated = chapters.find((c) => c.id === currentChapter.id);
               if (updated) {
@@ -2492,7 +2978,7 @@
                 renderScript();
               }
             }
-            showToast(`기존 챕터 ${matchedCount}개에 자막을 자동 매칭했습니다.`);
+            showToast(`기존 챕터 ${matchedCount}개에 자막을 연결했습니다.`);
           } else {
             showToast("일치하는 오디오 챕터를 찾지 못했습니다. (파일명을 맞춰주세요)");
           }
@@ -2525,8 +3011,13 @@
           if (existing) {
             if (segments.length > 0) {
               existing.segments = segments;
-              await dbPutChapter(existing);
-              updatedCount++;
+              try {
+                await dbPutChapter(existing);
+                updatedCount++;
+              } catch (err) {
+                handleDbError(err, "자막 업데이트 중 저장에 실패했습니다.");
+                break;
+              }
             }
             if (!firstId) firstId = existing.id;
             continue;
@@ -2537,9 +3028,9 @@
             bookTitle: item.folderPath[0],
             folderPath: item.folderPath,
             title: stripExt(item.file.name),
-            audioBlob: item.file,
             audioName: item.file.name,
             audioType: item.file.type || "audio/mpeg",
+            audioSize: item.file.size || 0,
             duration: 0,
             lastTime: 0,
             playbackRate: 1.0,
@@ -2549,12 +3040,18 @@
             lastPlayedAt: 0
           };
 
-          await dbPutChapter(chapter);
+          try {
+            await dbPutChapterWithAudio(chapter, item.file);
+          } catch (err) {
+            handleDbError(err, "오디오 저장 중 오류가 발생했습니다.");
+            break;
+          }
           if (!firstId) firstId = chapter.id;
           addedCount++;
         }
 
         await refreshLibrary();
+        refreshStorageUsage();
         if (currentChapter) {
           const refreshed = chapters.find((c) => c.id === currentChapter.id);
           if (refreshed) {
@@ -2580,9 +3077,179 @@
       const MORE_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`;
       let cmodalResolve = null;
 
-      function closeActionSheet() {
+      function pushMobileOverlayState() {
+        if (window.innerWidth < 960 && (!history.state || history.state.view !== "overlay")) {
+          history.pushState({ view: "overlay" }, "");
+        }
+      }
+
+      function popMobileOverlayState() {
+        if (window.innerWidth < 960 && history.state && history.state.view === "overlay") {
+          suppressNextPopstate = true;
+          history.back();
+        }
+      }
+
+      function closeAllPopovers() {
+        speedPopover.classList.remove("show");
+        speedBtn.classList.remove("open");
+        volPopover.classList.remove("show");
+        volBtn.classList.remove("open");
+        studyPopover.classList.remove("show");
+        studyOptBtn.classList.remove("open");
+      }
+
+      /* ================= 학습 기록 JSON 백업 / 복원 (MP3 제외) ================= */
+      function exportStudyBackup() {
+        const payload = {
+          app: "ShadowBook",
+          formatVersion: 1,
+          exportedAt: new Date().toISOString(),
+          collapsedFolders: Array.from(collapsedFolders),
+          chapters: chapters.map((ch) => ({
+            folderPath: getChapterFolderPath(ch),
+            bookTitle: ch.bookTitle || getChapterFolderPath(ch)[0],
+            title: ch.title,
+            audioName: ch.audioName || "",
+            duration: ch.duration || 0,
+            lastTime: ch.lastTime || 0,
+            playbackRate: ch.playbackRate || 1.0,
+            syncOffset: Number(ch.syncOffset) || 0,
+            bookmarks: Array.isArray(ch.bookmarks) ? ch.bookmarks : [],
+            lastPlayedAt: ch.lastPlayedAt || 0,
+            segments: Array.isArray(ch.segments) ? ch.segments : []
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const d = new Date();
+        const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ShadowBook_backup_${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`학습 기록 ${payload.chapters.length}개 챕터를 백업했습니다.`);
+      }
+
+      async function importStudyBackup(file) {
+        if (!file) return;
+        let data = null;
+        try {
+          data = JSON.parse(await file.text());
+        } catch (_) {
+          showToast("올바른 JSON 백업 파일이 아닙니다.");
+          return;
+        }
+        if (!data || data.app !== "ShadowBook" || !Array.isArray(data.chapters)) {
+          showToast("ShadowBook 학습 기록 백업 형식이 아닙니다.");
+          return;
+        }
+
+        let restored = 0;
+        let unmatched = 0;
+        for (const rec of data.chapters) {
+          if (!rec || typeof rec !== "object") continue;
+          const recPath = Array.isArray(rec.folderPath) ? rec.folderPath.join("/") : "";
+          const recStem = stripExt(rec.audioName || rec.title || "").toLowerCase();
+          if (!recStem) continue;
+
+          let target = chapters.find(
+            (c) =>
+              getChapterFolderPath(c).join("/") === recPath &&
+              stripExt(c.audioName || c.title).toLowerCase() === recStem
+          );
+          if (!target) {
+            const byStem = chapters.filter(
+              (c) => stripExt(c.audioName || c.title).toLowerCase() === recStem
+            );
+            if (byStem.length === 1) target = byStem[0];
+          }
+          if (!target) {
+            unmatched++;
+            continue;
+          }
+
+          if (typeof rec.title === "string" && rec.title.trim()) target.title = rec.title.trim();
+          if (Array.isArray(rec.folderPath) && rec.folderPath.length > 0) {
+            target.folderPath = rec.folderPath;
+            target.bookTitle = rec.folderPath[0];
+          }
+          if (Number.isFinite(Number(rec.lastTime)) && Number(rec.lastTime) >= 0) {
+            target.lastTime = Number(rec.lastTime);
+          }
+          if (Number.isFinite(Number(rec.playbackRate))) {
+            target.playbackRate = Math.max(0.6, Math.min(2.0, Number(rec.playbackRate)));
+          }
+          if (Number.isFinite(Number(rec.syncOffset))) {
+            target.syncOffset = Math.max(-2.0, Math.min(2.0, Math.round(Number(rec.syncOffset) * 10) / 10));
+          }
+          if (Array.isArray(rec.bookmarks)) {
+            target.bookmarks = rec.bookmarks.filter((n) => Number.isInteger(n) && n >= 0);
+          }
+          if (Array.isArray(rec.segments) && rec.segments.length > 0) {
+            target.segments = sanitizeSegments(rec.segments);
+          }
+          try {
+            await dbPutChapter(target);
+            restored++;
+          } catch (err) {
+            handleDbError(err, "복원 저장 중 오류가 발생했습니다.");
+            break;
+          }
+        }
+
+        if (Array.isArray(data.collapsedFolders)) {
+          collapsedFolders.clear();
+          data.collapsedFolders.forEach((k) => {
+            if (typeof k === "string" && k) collapsedFolders.add(k);
+          });
+          saveCollapsedFolders();
+        }
+
+        await refreshLibrary();
+        if (currentChapter) {
+          const refreshed = chapters.find((c) => c.id === currentChapter.id);
+          if (refreshed) {
+            currentChapter = refreshed;
+            navTitle.textContent = currentChapter.title;
+            navSubtitle.textContent = `${getChapterFolderPath(currentChapter).join(" / ")} · ${currentChapter.segments.length}문장`;
+            updateBookmarkCount();
+            updateSyncOffsetUI();
+            renderScript();
+          }
+        }
+        showToast(
+          unmatched > 0
+            ? `${restored}개 챕터 복원 완료 (${unmatched}개는 서재에 MP3 없음)`
+            : `${restored}개 챕터의 학습 기록을 복원했습니다.`
+        );
+      }
+
+      function openBackupActionSheet() {
+        openActionSheet(
+          "학습 기록 백업 / 복원",
+          "MP3는 제외하고 재생 위치, 북마크, 폴더, 싱크, 자막만 가볍게 저장합니다.",
+          [
+            {
+              label: "학습 기록 내보내기 (.json)",
+              onClick: exportStudyBackup
+            },
+            {
+              label: "학습 기록 복원하기 (.json)",
+              onClick: () => backupImportInput.click()
+            }
+          ]
+        );
+      }
+
+      function closeActionSheet(fromPopstate = false) {
+        if (!actionSheetBackdrop.classList.contains("show")) return;
         actionSheetBackdrop.classList.remove("show");
         actionSheetList.innerHTML = "";
+        if (!fromPopstate) popMobileOverlayState();
       }
 
       function openActionSheet(title, subtitle, items) {
@@ -2605,21 +3272,25 @@
           });
           actionSheetList.appendChild(btn);
         }
+        pushMobileOverlayState();
         actionSheetBackdrop.classList.add("show");
       }
 
-      actionSheetCancel.addEventListener("click", closeActionSheet);
+      actionSheetCancel.addEventListener("click", () => closeActionSheet(false));
       actionSheetBackdrop.addEventListener("click", (e) => {
-        if (e.target === actionSheetBackdrop) closeActionSheet();
+        if (e.target === actionSheetBackdrop) closeActionSheet(false);
       });
       actionSheetBackdrop.addEventListener("contextmenu", (e) => {
         e.preventDefault();
       });
 
-      function closeCupertinoModal(result = null) {
+      function closeCupertinoModal(result = null, fromPopstate = false) {
+        const wasOpen = cmodalBackdrop.classList.contains("show");
         cmodalBackdrop.classList.remove("show");
         cmodalFolderList.style.display = "none";
         cmodalFolderList.innerHTML = "";
+        cmodalInput.style.display = "block";
+        if (wasOpen && !fromPopstate) popMobileOverlayState();
         if (cmodalResolve) {
           const fn = cmodalResolve;
           cmodalResolve = null;
@@ -2635,9 +3306,11 @@
           cmodalDesc.style.display = desc ? "block" : "none";
           cmodalFolderList.style.display = "none";
           cmodalFolderList.innerHTML = "";
+          cmodalInput.style.display = "block";
           cmodalInput.value = initialValue || "";
           cmodalInput.placeholder = placeholder;
           cmodalConfirmBtn.textContent = confirmText;
+          pushMobileOverlayState();
           cmodalBackdrop.classList.add("show");
           requestAnimationFrame(() => {
             cmodalInput.focus();
@@ -2658,6 +3331,7 @@
           cmodalDesc.textContent = `"${chapter.title}" 챕터를 이동할 폴더를 선택하거나 새 폴더 이름을 입력하세요.`;
           cmodalDesc.style.display = "block";
           cmodalConfirmBtn.textContent = "이동";
+          cmodalInput.style.display = "block";
           cmodalInput.value = currentPathKey;
           cmodalInput.placeholder = "폴더 이름 (하위 폴더는 / 로 구분)";
 
@@ -2678,6 +3352,7 @@
             cmodalFolderList.appendChild(btn);
           }
           cmodalFolderList.style.display = folderPaths.length > 0 ? "block" : "none";
+          pushMobileOverlayState();
           cmodalBackdrop.classList.add("show");
           requestAnimationFrame(() => {
             cmodalInput.focus();
@@ -2690,7 +3365,7 @@
         if (e.target === cmodalBackdrop) closeCupertinoModal(null);
       });
       cmodalConfirmBtn.addEventListener("click", () => {
-        closeCupertinoModal(cmodalInput.value);
+        closeCupertinoModal(cmodalInput.style.display === "none" ? "__PICKED__" : cmodalInput.value);
       });
       cmodalInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -2732,7 +3407,6 @@
             if (window.getSelection) {
               try { window.getSelection().removeAllRanges(); } catch (_) {}
             }
-            if (navigator.vibrate) navigator.vibrate(15);
             onTrigger();
           }, 450);
         });
@@ -3109,6 +3783,7 @@
           }
         }
         await refreshLibrary();
+        refreshStorageUsage();
         showToast(`${ids.length}개 챕터를 서재에서 삭제했습니다.`);
       }
 
@@ -3167,13 +3842,21 @@
         } else {
           sidebarFooter.innerHTML = `
             <span>${chapters.length}개 챕터</span>
-            <span>오프라인 서재</span>
+            <button class="footer-backup-btn" id="openBackupBtn" type="button" title="학습 기록 JSON 백업/복원">백업</button>
+            <span class="storage-usage-label">${escapeHtml(storageInfoText)}</span>
           `;
+          const backupBtn = document.getElementById("openBackupBtn");
+          if (backupBtn) backupBtn.addEventListener("click", openBackupActionSheet);
         }
       }
 
       /* ================= 플레이어 로드 & 스크립트 렌더링 ================= */
       function resetPlayer() {
+        openChapterSeq++;
+        if (currentMetadataHandler) {
+          audioPlayer.removeEventListener("loadedmetadata", currentMetadataHandler);
+          currentMetadataHandler = null;
+        }
         clearLoopTimer();
         audioPlayer.pause();
         audioPlayer.removeAttribute("src");
@@ -3186,9 +3869,11 @@
         activeIndex = -1;
         loopStartIdx = -1;
         loopEndIdx = -1;
+        repeatDoneCount = 0;
         isRepeatMode = false;
         isBookmarkOnly = false;
         updateRepeatUI();
+        updateSyncOffsetUI();
         bookmarkFilterBtn.classList.remove("active-orange");
         bookmarkCount.textContent = "0";
         navTitle.textContent = "ShadowBook";
@@ -3245,31 +3930,55 @@
         }
       }
 
-      function openChapter(id, autoPlay = false) {
+      async function openChapter(id, autoPlay = false) {
         const ch = chapters.find((c) => c.id === id);
         if (!ch) return;
 
         // 이미 열려 있는 같은 챕터를 다시 누른 경우: 재생 끊김 없이 플레이어 화면으로만 복귀
-        if (currentChapter && currentChapter.id === id) {
+        if (currentChapter && currentChapter.id === id && currentAudioUrl) {
           showMobilePlayer(true);
           return;
         }
 
+        const seq = ++openChapterSeq;
+        if (currentMetadataHandler) {
+          audioPlayer.removeEventListener("loadedmetadata", currentMetadataHandler);
+          currentMetadataHandler = null;
+        }
+
         clearLoopTimer();
         audioPlayer.pause();
+
+        let audioBlob = null;
+        try {
+          audioBlob = await dbGetAudioBlob(ch.id);
+        } catch (err) {
+          handleDbError(err, "오디오 파일을 불러오지 못했습니다.");
+          return;
+        }
+        // 대기 중 사용자가 다른 챕터를 선택했다면 이전 비동기 요청 폐기
+        if (seq !== openChapterSeq) return;
+
+        if (!audioBlob) {
+          showToast("오디오 데이터를 찾을 수 없습니다. MP3 파일을 다시 가져와주세요.");
+          return;
+        }
+
         if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
 
         currentChapter = ch;
         activeIndex = -1;
         loopStartIdx = -1;
         loopEndIdx = -1;
+        repeatDoneCount = 0;
         isBookmarkOnly = false;
         isAutoScroll = true;
         syncScrollBtn.classList.remove("show");
         bookmarkFilterBtn.classList.remove("active-orange");
         updateRepeatUI();
+        updateSyncOffsetUI();
 
-        currentAudioUrl = URL.createObjectURL(ch.audioBlob);
+        currentAudioUrl = URL.createObjectURL(audioBlob);
         audioPlayer.src = currentAudioUrl;
         applyPlaybackSpeed(ch.playbackRate || 1.0, false);
 
@@ -3277,28 +3986,28 @@
         navSubtitle.textContent = `${getChapterFolderPath(ch).join(" / ")} · ${ch.segments.length}문장`;
         updateBookmarkCount();
 
-        audioPlayer.addEventListener(
-          "loadedmetadata",
-          () => {
-            const dur = audioPlayer.duration || 0;
-            scrubber.max = dur;
-            durationLabel.textContent = formatTime(dur);
-            if (!ch.duration && dur > 0) {
-              ch.duration = dur;
-              dbPutChapter(ch);
-              renderLibrary();
-            }
-            if (ch.lastTime > 0 && ch.lastTime < dur - 1) {
-              audioPlayer.currentTime = ch.lastTime;
-              scrubber.value = ch.lastTime;
-              currentTimeLabel.textContent = formatTime(ch.lastTime);
-            }
-            syncActiveCardByTime(audioPlayer.currentTime, true);
-            updateMediaSessionMetadata();
-            if (autoPlay) audioPlayer.play().catch(() => {});
-          },
-          { once: true }
-        );
+        const onLoadedMetadata = () => {
+          if (seq !== openChapterSeq) return;
+          currentMetadataHandler = null;
+          const dur = audioPlayer.duration || 0;
+          scrubber.max = dur;
+          durationLabel.textContent = formatTime(dur);
+          if (!ch.duration && dur > 0) {
+            ch.duration = dur;
+            dbPutChapter(ch).catch(() => {});
+            renderLibrary();
+          }
+          if (ch.lastTime > 0 && ch.lastTime < dur - 1) {
+            audioPlayer.currentTime = ch.lastTime;
+            scrubber.value = ch.lastTime;
+            currentTimeLabel.textContent = formatTime(ch.lastTime);
+          }
+          syncActiveCardByTime(audioPlayer.currentTime, true);
+          updateMediaSessionMetadata();
+          if (autoPlay) audioPlayer.play().catch(() => {});
+        };
+        currentMetadataHandler = onLoadedMetadata;
+        audioPlayer.addEventListener("loadedmetadata", onLoadedMetadata, { once: true });
 
         showMobilePlayer(true);
         renderLibrary();
@@ -3456,6 +4165,7 @@
           card.querySelector(".range-end-btn").addEventListener("click", (e) => {
             e.stopPropagation();
             if (!isRepeatMode || loopStartIdx === -1) return;
+            repeatDoneCount = 0;
             if (loopEndIdx === idx) {
               loopEndIdx = loopStartIdx;
               showToast(`#${loopStartIdx + 1} 한 문장 반복으로 변경`);
@@ -3479,6 +4189,7 @@
           card.addEventListener("click", () => {
             const sel = window.getSelection ? window.getSelection().toString().trim() : "";
             if (sel.length > 0) return;
+            repeatDoneCount = 0;
             if (isRepeatMode && !isBookmarkOnly) {
               loopStartIdx = idx;
               loopEndIdx = idx;
@@ -3495,7 +4206,85 @@
         refreshCardRangeStyles();
       }
 
-      /* ================= 재생 제어 & 구간 반복 / 북마크 순환 ================= */
+      /* ================= 재생 제어 & 구간 반복 / 비례 대기 / 싱크 보정 ================= */
+      function getSyncOffset() {
+        return currentChapter && Number.isFinite(Number(currentChapter.syncOffset))
+          ? Number(currentChapter.syncOffset)
+          : 0;
+      }
+
+      function getSegBounds(seg) {
+        const off = getSyncOffset();
+        const start = Math.max(0, (Number(seg.start) || 0) + off);
+        const end = Math.max(start + 0.05, (Number(seg.end) || start + 0.05) + off);
+        return { start, end };
+      }
+
+      function computeLoopWaitMs(startIdx, endIdx) {
+        if (delayMode === "fixed") return Math.max(0, repeatDelayMs);
+        if (!currentChapter || !currentChapter.segments.length) return 1000;
+        const sSeg = currentChapter.segments[startIdx];
+        const eSeg = currentChapter.segments[endIdx];
+        if (!sSeg || !eSeg) return 1000;
+        const spanSec = Math.max(0.4, getSegBounds(eSeg).end - getSegBounds(sSeg).start);
+        const rate = Math.max(0.6, audioPlayer.playbackRate || 1.0);
+        const waitMs = Math.round((spanSec / rate) * delayRatio * 1000);
+        return Math.max(400, Math.min(30000, waitMs));
+      }
+
+      function updateStudyOptUI() {
+        const delayTxt =
+          delayMode === "ratio"
+            ? `×${delayRatio.toFixed(1)}`
+            : `${Math.round(repeatDelayMs / 1000)}초`;
+        const countTxt = repeatCountLimit === 0 ? "∞" : `${repeatCountLimit}회`;
+        const off = getSyncOffset();
+        const offTag = Math.abs(off) >= 0.05 ? ` · ${off > 0 ? "+" : ""}${off.toFixed(1)}s` : "";
+        studyOptLabel.textContent = `${delayTxt} · ${countTxt}${offTag}`;
+        studyOptBtn.classList.toggle("has-offset", Math.abs(off) >= 0.05);
+
+        repeatCountHint.textContent =
+          repeatCountLimit === 0
+            ? "계속 반복"
+            : `${repeatCountLimit}회 반복 후 다음 문장`;
+        delayModeHint.textContent =
+          delayMode === "ratio"
+            ? `문장 길이의 ${delayRatio.toFixed(1)}배`
+            : repeatDelayMs === 0
+            ? "대기 없음"
+            : `고정 ${Math.round(repeatDelayMs / 1000)}초`;
+
+        repeatCountGroup.querySelectorAll(".study-seg-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.count) === repeatCountLimit);
+        });
+        const curDelayKey =
+          delayMode === "ratio"
+            ? `ratio:${delayRatio.toFixed(1)}`
+            : `fixed:${repeatDelayMs}`;
+        delayModeGroup.querySelectorAll(".study-seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.delayMode === curDelayKey);
+        });
+      }
+
+      function updateSyncOffsetUI() {
+        const off = getSyncOffset();
+        const sign = off > 0 ? "+" : "";
+        syncOffsetVal.textContent = `${sign}${off.toFixed(1)}초`;
+        updateStudyOptUI();
+      }
+
+      function adjustSyncOffset(nextVal) {
+        if (!currentChapter) {
+          showToast("먼저 오디오북 챕터를 열어주세요.");
+          return;
+        }
+        const clamped = Math.max(-2.0, Math.min(2.0, Math.round(nextVal * 10) / 10));
+        currentChapter.syncOffset = clamped;
+        dbPutChapter(currentChapter).catch(() => {});
+        updateSyncOffsetUI();
+        syncActiveCardByTime(audioPlayer.currentTime || 0, false);
+      }
+
       function clearLoopTimer() {
         if (loopTimerId !== null) {
           clearTimeout(loopTimerId);
@@ -3536,7 +4325,10 @@
 
       function syncActiveCardByTime(time, forceScroll = false) {
         if (!currentChapter || !currentChapter.segments.length) return;
-        const idx = currentChapter.segments.findIndex((s) => time >= s.start && time <= s.end);
+        const idx = currentChapter.segments.findIndex((s) => {
+          const b = getSegBounds(s);
+          return time >= b.start && time <= b.end;
+        });
         if (idx !== -1 && idx !== activeIndex) {
           setActiveCard(idx, forceScroll);
         }
@@ -3545,10 +4337,11 @@
       function jumpToSentence(idx, playNow = true) {
         if (!currentChapter || !currentChapter.segments[idx]) return;
         clearLoopTimer();
+        repeatDoneCount = 0;
         isAutoScroll = true;
         syncScrollBtn.classList.remove("show");
         setActiveCard(idx, true);
-        audioPlayer.currentTime = currentChapter.segments[idx].start;
+        audioPlayer.currentTime = getSegBounds(currentChapter.segments[idx]).start;
         if (playNow) audioPlayer.play().catch(() => {});
       }
 
@@ -3568,13 +4361,14 @@
         let base = activeIndex;
         if (base === -1) {
           const now = audioPlayer.currentTime;
-          base = currentChapter.segments.findIndex((s) => s.start > now) - 1;
+          base = currentChapter.segments.findIndex((s) => getSegBounds(s).start > now) - 1;
           if (base < 0) base = 0;
         }
         const target = Math.max(0, Math.min(maxIdx, base + delta));
         if (isRepeatMode) {
           loopStartIdx = target;
           loopEndIdx = target;
+          repeatDoneCount = 0;
           updateRepeatUI();
         }
         jumpToSentence(target, !audioPlayer.paused || isLoopWaiting);
@@ -3586,7 +4380,7 @@
           clearLoopTimer();
           const jumpIdx = isRepeatMode && !isBookmarkOnly && loopStartIdx !== -1 ? loopStartIdx : activeIndex;
           if (jumpIdx !== -1 && currentChapter.segments[jumpIdx]) {
-            audioPlayer.currentTime = currentChapter.segments[jumpIdx].start;
+            audioPlayer.currentTime = getSegBounds(currentChapter.segments[jumpIdx]).start;
           }
           updatePlayButtonUI();
           return;
@@ -3614,12 +4408,13 @@
         updateMiniPlayerUI();
       }
 
-      function scheduleLoopJump(targetIdx, badgeText) {
+      function scheduleLoopJump(targetIdx, badgeText, waitMs) {
         const targetSeg = currentChapter.segments[targetIdx];
         if (!targetSeg) return;
-        if (repeatDelayMs === 0) {
+        const targetStart = getSegBounds(targetSeg).start;
+        if (!waitMs || waitMs <= 0) {
           setActiveCard(targetIdx, true);
-          audioPlayer.currentTime = targetSeg.start;
+          audioPlayer.currentTime = targetStart;
         } else {
           audioPlayer.pause();
           isLoopWaiting = true;
@@ -3629,9 +4424,9 @@
             if (!isLoopWaiting) return;
             isLoopWaiting = false;
             setActiveCard(targetIdx, true);
-            audioPlayer.currentTime = targetSeg.start;
+            audioPlayer.currentTime = targetStart;
             audioPlayer.play().catch(() => {});
-          }, repeatDelayMs);
+          }, waitMs);
         }
       }
 
@@ -3645,22 +4440,50 @@
             const bms = currentChapter.bookmarks;
             const curBmIdx = bms.includes(activeIndex) ? activeIndex : bms[0];
             const curSeg = currentChapter.segments[curBmIdx];
-            if (curSeg && now >= curSeg.end - threshold) {
+            if (curSeg && now >= getSegBounds(curSeg).end - threshold) {
+              const waitMs = computeLoopWaitMs(curBmIdx, curBmIdx);
+              const waitSecTxt = `${(waitMs / 1000).toFixed(1)}초`;
               if (isRepeatMode) {
-                scheduleLoopJump(curBmIdx, `${repeatDelayMs / 1000}초 대기 중...`);
+                repeatDoneCount++;
+                if (repeatCountLimit > 0 && repeatDoneCount >= repeatCountLimit) {
+                  repeatDoneCount = 0;
+                  const nextPos = (bms.indexOf(curBmIdx) + 1) % bms.length;
+                  scheduleLoopJump(bms[nextPos], `다음 북마크 (${waitSecTxt})...`, waitMs);
+                } else {
+                  const prog = repeatCountLimit > 0 ? `${repeatDoneCount}/${repeatCountLimit} · ` : "";
+                  scheduleLoopJump(curBmIdx, `${prog}${waitSecTxt} 대기...`, waitMs);
+                }
               } else {
                 const nextPos = (bms.indexOf(curBmIdx) + 1) % bms.length;
-                scheduleLoopJump(bms[nextPos], `다음 북마크 대기...`);
+                scheduleLoopJump(bms[nextPos], `다음 북마크 (${waitSecTxt})...`, waitMs);
               }
               rafId = requestAnimationFrame(monitorPlayback);
               return;
             }
           }
-          // 2) 일반 모드 + 연속 구간(A~B) 또는 단일 문장 반복
+          // 2) 일반 모드 + 연속 구간(A~B) 또는 단일 문장 반복 (횟수 제한 시 다음 문장 자동 이동)
           else if (isRepeatMode && loopStartIdx !== -1 && loopEndIdx !== -1) {
             const endSeg = currentChapter.segments[loopEndIdx];
-            if (endSeg && now >= endSeg.end - threshold) {
-              scheduleLoopJump(loopStartIdx, `${repeatDelayMs / 1000}초 대기 중...`);
+            if (endSeg && now >= getSegBounds(endSeg).end - threshold) {
+              const waitMs = computeLoopWaitMs(loopStartIdx, loopEndIdx);
+              const waitSecTxt = `${(waitMs / 1000).toFixed(1)}초`;
+              repeatDoneCount++;
+              if (repeatCountLimit > 0 && repeatDoneCount >= repeatCountLimit) {
+                repeatDoneCount = 0;
+                const nextIdx = loopEndIdx + 1;
+                if (nextIdx < currentChapter.segments.length) {
+                  loopStartIdx = nextIdx;
+                  loopEndIdx = nextIdx;
+                  updateRepeatUI();
+                  scheduleLoopJump(nextIdx, `다음 문장 (${waitSecTxt})...`, waitMs);
+                } else {
+                  audioPlayer.pause();
+                  showToast("마지막 문장 반복을 완료했습니다.");
+                }
+              } else {
+                const prog = repeatCountLimit > 0 ? `${repeatDoneCount}/${repeatCountLimit} · ` : "";
+                scheduleLoopJump(loopStartIdx, `${prog}${waitSecTxt} 대기...`, waitMs);
+              }
               rafId = requestAnimationFrame(monitorPlayback);
               return;
             }
@@ -3684,20 +4507,24 @@
         lastSaveTick = nowTick;
         currentChapter.lastTime = audioPlayer.currentTime || 0;
         currentChapter.lastPlayedAt = nowTick;
-        dbPutChapter(currentChapter);
+        dbPutChapter(currentChapter).catch(() => {});
       }
 
       /* ================= 토글 기능 ================= */
       function toggleRepeatMode() {
         isRepeatMode = !isRepeatMode;
+        repeatDoneCount = 0;
         if (isRepeatMode) {
           if (currentChapter && currentChapter.segments.length > 0) {
             let base = activeIndex;
             if (base === -1) {
               const now = audioPlayer.currentTime;
-              base = currentChapter.segments.findIndex((s) => now >= s.start && now <= s.end);
+              base = currentChapter.segments.findIndex((s) => {
+                const b = getSegBounds(s);
+                return now >= b.start && now <= b.end;
+              });
               if (base === -1) {
-                base = currentChapter.segments.findIndex((s) => s.start > now);
+                base = currentChapter.segments.findIndex((s) => getSegBounds(s).start > now);
                 base = base > 0 ? base - 1 : 0;
               }
               setActiveCard(base);
@@ -3764,27 +4591,43 @@
         }
       }
 
+      function updateWakeLockButtonUI() {
+        const lit = wakeLockWanted && (wakeLockActive || audioPlayer.paused);
+        wakeLockBtn.classList.toggle("active-blue", lit);
+      }
+
       async function syncWakeLock() {
         if (!("wakeLock" in navigator)) {
           wakeLockBtn.style.display = "none";
           return;
         }
-        wakeLockBtn.classList.toggle("active-blue", wakeLockWanted);
         if (wakeLockWanted && !audioPlayer.paused && document.visibilityState === "visible") {
           try {
             if (!wakeLockSentinel) {
               wakeLockSentinel = await navigator.wakeLock.request("screen");
+              wakeLockActive = true;
+              wakeLockBtn.title = "재생 중 화면 꺼짐 방지 (활성)";
               wakeLockSentinel.addEventListener("release", () => {
                 wakeLockSentinel = null;
+                wakeLockActive = false;
+                updateWakeLockButtonUI();
               });
             }
-          } catch (_) {}
-        } else if (wakeLockSentinel) {
-          try {
-            await wakeLockSentinel.release();
-          } catch (_) {}
-          wakeLockSentinel = null;
+          } catch (_) {
+            wakeLockActive = false;
+            wakeLockBtn.title = "브라우저 정책으로 화면 유지가 제한되었습니다";
+          }
+        } else {
+          if (wakeLockSentinel) {
+            try {
+              await wakeLockSentinel.release();
+            } catch (_) {}
+            wakeLockSentinel = null;
+          }
+          wakeLockActive = false;
+          wakeLockBtn.title = "재생 중 화면 꺼짐 방지";
         }
+        updateWakeLockButtonUI();
       }
 
       /* ================= Media Session API ================= */
@@ -3802,18 +4645,46 @@
         const safeSet = (action, handler) => {
           try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
         };
-        safeSet("play", () => audioPlayer.play().catch(() => {}));
-        safeSet("pause", () => audioPlayer.pause());
+        safeSet("play", () => {
+          if (!currentChapter) return;
+          if (isLoopWaiting) {
+            clearLoopTimer();
+            const jumpIdx = isRepeatMode && !isBookmarkOnly && loopStartIdx !== -1 ? loopStartIdx : activeIndex;
+            if (jumpIdx !== -1 && currentChapter.segments[jumpIdx]) {
+              audioPlayer.currentTime = getSegBounds(currentChapter.segments[jumpIdx]).start;
+            }
+          }
+          audioPlayer.play().catch(() => {});
+        });
+        safeSet("pause", () => {
+          if (isLoopWaiting) {
+            clearLoopTimer();
+            updatePlayButtonUI();
+            return;
+          }
+          audioPlayer.pause();
+        });
         safeSet("previoustrack", () => moveSentence(-1));
         safeSet("nexttrack", () => moveSentence(1));
-        safeSet("seekbackward", () => { audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5); });
-        safeSet("seekforward", () => { audioPlayer.currentTime = Math.min(audioPlayer.duration || 0, audioPlayer.currentTime + 5); });
+        safeSet("seekbackward", () => {
+          clearLoopTimer();
+          audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
+        });
+        safeSet("seekforward", () => {
+          clearLoopTimer();
+          audioPlayer.currentTime = Math.min(audioPlayer.duration || 0, audioPlayer.currentTime + 5);
+        });
       }
 
       /* ================= 이벤트 바인딩 ================= */
       editLibraryBtn.addEventListener("click", () => {
         isEditMode = !isEditMode;
-        if (!isEditMode) selectedChapterIds.clear();
+        if (isEditMode) {
+          pushMobileOverlayState();
+        } else {
+          selectedChapterIds.clear();
+          popMobileOverlayState();
+        }
         renderLibrary();
       });
 
@@ -3825,6 +4696,12 @@
       folderImportInput.addEventListener("change", (e) => {
         handleFileImport(e.target.files);
         folderImportInput.value = "";
+      });
+
+      backupImportInput.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) importStudyBackup(f);
+        backupImportInput.value = "";
       });
 
       backLibraryBtn.addEventListener("click", () => {
@@ -3846,7 +4723,34 @@
       });
 
       window.addEventListener("popstate", (e) => {
+        if (suppressNextPopstate) {
+          suppressNextPopstate = false;
+          return;
+        }
         if (window.innerWidth >= 960) return;
+        // 뒤로가기 우선순위: 입력 모달 -> 액션 시트 -> 팝오버 -> 편집 모드 -> 플레이어->서재
+        if (cmodalBackdrop.classList.contains("show")) {
+          closeCupertinoModal(null, true);
+          return;
+        }
+        if (actionSheetBackdrop.classList.contains("show")) {
+          closeActionSheet(true);
+          return;
+        }
+        if (
+          speedPopover.classList.contains("show") ||
+          volPopover.classList.contains("show") ||
+          studyPopover.classList.contains("show")
+        ) {
+          closeAllPopovers();
+          return;
+        }
+        if (isEditMode) {
+          isEditMode = false;
+          selectedChapterIds.clear();
+          renderLibrary();
+          return;
+        }
         if (e.state && e.state.view === "player" && currentChapter) {
           appShell.classList.add("mobile-player-open");
         } else {
@@ -3890,8 +4794,12 @@
         e.stopPropagation();
         volPopover.classList.remove("show");
         volBtn.classList.remove("open");
+        studyPopover.classList.remove("show");
+        studyOptBtn.classList.remove("open");
         const isOpen = speedPopover.classList.toggle("show");
         speedBtn.classList.toggle("open", isOpen);
+        if (isOpen) pushMobileOverlayState();
+        else popMobileOverlayState();
       });
 
       speedPopover.addEventListener("click", (e) => e.stopPropagation());
@@ -3901,11 +4809,58 @@
         e.stopPropagation();
         speedPopover.classList.remove("show");
         speedBtn.classList.remove("open");
+        studyPopover.classList.remove("show");
+        studyOptBtn.classList.remove("open");
         const isOpen = volPopover.classList.toggle("show");
         volBtn.classList.toggle("open", isOpen);
+        if (isOpen) pushMobileOverlayState();
+        else popMobileOverlayState();
       });
 
       volPopover.addEventListener("click", (e) => e.stopPropagation());
+
+      // 쉐도잉 설정(반복 횟수 / 비례 대기 / 자막 싱크) 팝오버
+      studyOptBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        speedPopover.classList.remove("show");
+        speedBtn.classList.remove("open");
+        volPopover.classList.remove("show");
+        volBtn.classList.remove("open");
+        const isOpen = studyPopover.classList.toggle("show");
+        studyOptBtn.classList.toggle("open", isOpen);
+        if (isOpen) pushMobileOverlayState();
+        else popMobileOverlayState();
+      });
+
+      studyPopover.addEventListener("click", (e) => e.stopPropagation());
+
+      repeatCountGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".study-seg-btn");
+        if (!btn) return;
+        repeatCountLimit = Number(btn.dataset.count) || 0;
+        repeatDoneCount = 0;
+        saveStudyOptions();
+        updateStudyOptUI();
+      });
+
+      delayModeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".study-seg-btn");
+        if (!btn || !btn.dataset.delayMode) return;
+        const [mode, val] = btn.dataset.delayMode.split(":");
+        if (mode === "ratio") {
+          delayMode = "ratio";
+          delayRatio = Number(val) || 1.0;
+        } else {
+          delayMode = "fixed";
+          repeatDelayMs = Number(val) || 0;
+        }
+        saveStudyOptions();
+        updateStudyOptUI();
+      });
+
+      syncMinusBtn.addEventListener("click", () => adjustSyncOffset(getSyncOffset() - 0.1));
+      syncPlusBtn.addEventListener("click", () => adjustSyncOffset(getSyncOffset() + 0.1));
+      syncResetBtn.addEventListener("click", () => adjustSyncOffset(0));
 
       volSlider.addEventListener("input", () => {
         const v = parseFloat(volSlider.value);
@@ -3922,14 +4877,12 @@
       });
 
       document.addEventListener("click", () => {
-        if (speedPopover.classList.contains("show")) {
-          speedPopover.classList.remove("show");
-          speedBtn.classList.remove("open");
-        }
-        if (volPopover.classList.contains("show")) {
-          volPopover.classList.remove("show");
-          volBtn.classList.remove("open");
-        }
+        const hadOpen =
+          speedPopover.classList.contains("show") ||
+          volPopover.classList.contains("show") ||
+          studyPopover.classList.contains("show");
+        closeAllPopovers();
+        if (hadOpen) popMobileOverlayState();
       });
 
       speedSlider.addEventListener("input", () => {
@@ -3945,14 +4898,6 @@
       repeatBtn.addEventListener("click", toggleRepeatMode);
       blindEnBtn.addEventListener("click", toggleBlindEn);
       blindKoBtn.addEventListener("click", toggleBlindKo);
-
-      delaySelect.addEventListener("click", (e) => {
-        const btn = e.target.closest(".delay-opt");
-        if (!btn) return;
-        repeatDelayMs = Number(btn.dataset.delay);
-        delaySelect.querySelectorAll(".delay-opt").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
 
       bookmarkFilterBtn.addEventListener("click", () => {
         if (!currentChapter) return;
@@ -4047,8 +4992,19 @@
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") syncWakeLock();
-        else persistProgress(true);
+        if (document.visibilityState === "visible") {
+          syncWakeLock();
+          if (!audioPlayer.paused) {
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(monitorPlayback);
+          }
+        } else {
+          if (isLoopWaiting) {
+            clearLoopTimer();
+            updatePlayButtonUI();
+          }
+          persistProgress(true);
+        }
       });
 
       // PC 키보드 단축키
@@ -4064,13 +5020,12 @@
             closeActionSheet();
             return;
           }
-          if (speedPopover.classList.contains("show")) {
-            speedPopover.classList.remove("show");
-            speedBtn.classList.remove("open");
-          }
-          if (volPopover.classList.contains("show")) {
-            volPopover.classList.remove("show");
-            volBtn.classList.remove("open");
+          if (
+            speedPopover.classList.contains("show") ||
+            volPopover.classList.contains("show") ||
+            studyPopover.classList.contains("show")
+          ) {
+            closeAllPopovers();
           }
           return;
         }
@@ -4112,28 +5067,75 @@
         }
       });
 
+      function showUpdateBanner(worker) {
+        if (!worker) return;
+        waitingSwWorker = worker;
+        updateBanner.classList.add("show");
+      }
+
+      updateReloadBtn.addEventListener("click", () => {
+        persistProgress(true);
+        updateBanner.classList.remove("show");
+        if (waitingSwWorker) {
+          waitingSwWorker.postMessage({ type: "SKIP_WAITING" });
+        } else {
+          location.reload();
+        }
+      });
+
+      updateDismissBtn.addEventListener("click", () => {
+        updateBanner.classList.remove("show");
+      });
+
       /* ================= 초기화 ================= */
       async function init() {
         db = await openDB();
         setupMediaSessionHandlers();
         syncWakeLock();
+        await requestStoragePersistence();
 
         const savedVol = parseFloat(localStorage.getItem("shadowbook_volume") || "1");
         const savedMuted = localStorage.getItem("shadowbook_muted") === "1";
         applyVolume(Number.isFinite(savedVol) ? savedVol : 1, savedMuted, false);
 
         loadCollapsedFolders();
+        loadStudyOptions();
+        updateStudyOptUI();
         await refreshLibrary();
+        refreshStorageUsage();
 
         const lastId = localStorage.getItem("shadowbook_last_chapter");
         if (lastId && chapters.some((c) => c.id === lastId)) {
-          openChapter(lastId, false);
+          await openChapter(lastId, false);
         } else {
           renderScript();
         }
 
         if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+          let swReloading = false;
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (swReloading) return;
+            swReloading = true;
+            location.reload();
+          });
+
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((reg) => {
+              if (reg.waiting && navigator.serviceWorker.controller) {
+                showUpdateBanner(reg.waiting);
+              }
+              reg.addEventListener("updatefound", () => {
+                const installing = reg.installing;
+                if (!installing) return;
+                installing.addEventListener("statechange", () => {
+                  if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                    showUpdateBanner(installing);
+                  }
+                });
+              });
+            })
+            .catch(() => {});
         }
       }
 
